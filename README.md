@@ -19,7 +19,7 @@ The project focuses on:
 
 ## Documentation
 
-- [Installation](docs/installation.md)
+- [Installation](docs/installation.md) (binary or Docker)
 - [Running esplogbridge](docs/running.md)
 
 ## Overview
@@ -65,6 +65,7 @@ Project is created with:
 
 - Go 1.27.5
 - systemd (optional)
+- Docker (optional)
 
 ## Status
 

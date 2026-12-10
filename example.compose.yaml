@@ -1,0 +1,12 @@
+services:
+  esplogbridge:
+    image: ghcr.io/miklakapi/esplogbridge:latest
+    restart: unless-stopped
+    ports:
+      - '5514:5514/udp'
+    volumes:
+      - ./esplogbridge.yaml:/etc/esplogbridge.yaml:ro
+      # Private CA only (e.g. Caddy `tls internal`)
+      # - ./caddy-root.crt:/etc/caddy-root.crt:ro
+    # environment:
+    #   SSL_CERT_FILE: /etc/caddy-root.crt

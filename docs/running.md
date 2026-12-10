@@ -31,6 +31,10 @@ On shutdown, the process:
 - flushes any remaining batch to Loki (best-effort),
 - exits with non-zero code on fatal errors.
 
+## Docker
+
+See [Docker installation](installation.md#docker).
+
 ## Production usage (systemd service)
 
 Running esplogbridge as a systemd service is recommended for long-running setups.

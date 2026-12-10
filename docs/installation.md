@@ -2,6 +2,11 @@
 
 This document describes how to install **esplogbridge** on a Linux system.
 
+Choose one of two methods:
+
+- [binary](#recommended-install-using-go-install) (`go install`, optionally with systemd),
+- [Docker](#docker) (prebuilt image, Go is not required).
+
 ## Requirements
 
 - Linux host
@@ -79,3 +84,38 @@ Verify:
 which esplogbridge
 sudo esplogbridge --help
 ```
+
+## Docker
+
+Images for `amd64` and `arm64` are published to GitHub Container Registry:
+
+```
+ghcr.io/miklakapi/esplogbridge
+```
+
+Create `esplogbridge.yaml` (see [`example.yaml`](../example.yaml)) and copy
+[`example.compose.yaml`](../example.compose.yaml) next to it as `compose.yaml`.
+
+Then start the container:
+
+```bash
+docker compose up -d
+docker compose logs -f
+```
+
+Notes:
+
+- `listen` must be `":5514"`, not `127.0.0.1`,
+- `127.0.0.1` in `loki.url` means the container itself, use the Loki host address,
+- the container runs as a non-root user, so the config file must be readable by others,
+- `devices` match the source IP. If logs are missing, try `network_mode: host` instead of `ports`,
+- for a private CA, uncomment the certificate lines in the compose file.
+
+### Updating
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+To stay on a specific version, replace `latest` with e.g. `1.2.0`.
