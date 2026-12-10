@@ -26,6 +26,14 @@ loki:
   # HTTP request timeout (Go duration format)
   timeout: 2s
 
+  # Optional HTTP Basic Authentication (e.g. Loki behind a reverse proxy)
+  # basic_auth:
+  #   username: "loki"
+  #   password: "LOKI_PASSWORD"
+
+  # Accept any TLS certificate. For testing only, prefer trusting your CA.
+  # insecure_skip_verify: true
+
   # Optional HTTP headers
   # headers:
   #   Authorization: "Bearer LOKI_TOKEN"

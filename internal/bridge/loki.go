@@ -3,6 +3,7 @@ package bridge
 import (
 	"bytes"
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -27,11 +28,19 @@ type lokiStream struct {
 }
 
 func NewLoki(cfg config.Config) *Loki {
+	client := &http.Client{
+		Timeout: cfg.Loki.Timeout,
+	}
+
+	if cfg.Loki.InsecureSkipVerify {
+		transport := http.DefaultTransport.(*http.Transport).Clone()
+		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
+		client.Transport = transport
+	}
+
 	return &Loki{
-		cfg: cfg,
-		http: &http.Client{
-			Timeout: cfg.Loki.Timeout,
-		},
+		cfg:  cfg,
+		http: client,
 	}
 }
 
@@ -86,6 +95,9 @@ func (l *Loki) SendBatch(ctx context.Context, batch []Event) error {
 	req.Header.Set("Content-Type", "application/json")
 	for k, v := range l.cfg.Loki.Headers {
 		req.Header.Set(k, v)
+	}
+	if auth := l.cfg.Loki.BasicAuth; auth.Username != "" {
+		req.SetBasicAuth(auth.Username, auth.Password)
 	}
 
 	resp, err := l.http.Do(req)

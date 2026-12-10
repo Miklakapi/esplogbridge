@@ -2,7 +2,7 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![linux](https://img.shields.io/badge/os-Linux-green)
-![language](https://img.shields.io/badge/language-Go_1.25.1-blue)
+![language](https://img.shields.io/badge/language-Go_1.27.5-blue)
 ![version](https://img.shields.io/github/v/tag/Miklakapi/esplogbridge)
 ![status](https://img.shields.io/badge/status-production-green)
 
@@ -63,7 +63,7 @@ devices:
 
 Project is created with:
 
-- Go 1.25.1
+- Go 1.27.5
 - systemd (optional)
 
 ## Status

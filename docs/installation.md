@@ -5,7 +5,7 @@ This document describes how to install **esplogbridge** on a Linux system.
 ## Requirements
 
 - Linux host
-- Go ≥ 1.25.1
+- Go ≥ 1.27.5
 - Running Grafana Loki instance
 
 ## Recommended: install using `go install`

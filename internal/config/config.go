@@ -45,6 +45,7 @@ func normalize(cfg *Config) {
 
 	cfg.Loki.URL = strings.TrimSpace(cfg.Loki.URL)
 	cfg.Loki.Labels.Job = strings.TrimSpace(cfg.Loki.Labels.Job)
+	cfg.Loki.BasicAuth.Username = strings.TrimSpace(cfg.Loki.BasicAuth.Username)
 
 	if cfg.Loki.Headers != nil {
 		clean := make(map[string]string, len(cfg.Loki.Headers))
@@ -121,6 +122,10 @@ func validate(cfg Config) error {
 
 	if cfg.Loki.Batch.MaxWait <= 0 {
 		return errors.New("config: loki.batch.max_wait must be > 0")
+	}
+
+	if (cfg.Loki.BasicAuth.Username == "") != (cfg.Loki.BasicAuth.Password == "") {
+		return errors.New("config: loki.basic_auth requires both username and password")
 	}
 
 	if len(cfg.Devices) == 0 {

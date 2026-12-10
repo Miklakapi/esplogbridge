@@ -23,6 +23,14 @@ type LokiConfig struct {
 	Labels  LokiLabels        `yaml:"labels"`
 	Batch   BatchConfig       `yaml:"batch"`
 	Headers map[string]string `yaml:"headers,omitempty"`
+
+	BasicAuth          BasicAuthConfig `yaml:"basic_auth,omitempty"`
+	InsecureSkipVerify bool            `yaml:"insecure_skip_verify,omitempty"`
+}
+
+type BasicAuthConfig struct {
+	Username string `yaml:"username"`
+	Password string `yaml:"password"`
 }
 
 type LokiLabels struct {

@@ -3,6 +3,7 @@ package bridge
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/Miklakapi/esplogbridge/internal/config"
@@ -76,5 +77,7 @@ func (b *Bridge) flushBatch(ctx context.Context, batch []Event) {
 	if len(batch) == 0 {
 		return
 	}
-	_ = b.loki.SendBatch(ctx, batch)
+	if err := b.loki.SendBatch(context.WithoutCancel(ctx), batch); err != nil {
+		fmt.Fprintln(os.Stderr, "loki:", err)
+	}
 }
