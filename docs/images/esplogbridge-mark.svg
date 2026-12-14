@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>esplogbridge</title>
+  <desc>A chip sending a signal.</desc>
+  <g fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="24" width="30" height="30" rx="6"/>
+    <path d="M15 24v-7M23 24v-7M31 24v-7M15 54v7M23 54v7M31 54v7M38 31h7M38 39h7M38 47h7M8 31H2M8 39H2M8 47H2"/>
+    <rect x="17" y="33" width="12" height="12" rx="2" fill="#8b5cf6" stroke="none"/>
+    <path d="M45 22a10 10 0 0 1 10 10M45 11a21 21 0 0 1 21 21" transform="translate(-4 -3)"/>
+  </g>
+</svg>

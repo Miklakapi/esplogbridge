@@ -1,4 +1,6 @@
-# esplogbridge
+<p align="center">
+  <img src="docs/images/esplogbridge-logo.svg" alt="esplogbridge — Hear your devices." width="360">
+</p>
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![linux](https://img.shields.io/badge/os-Linux-green)
